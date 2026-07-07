@@ -1,0 +1,97 @@
+=========================================================
+LỊCH SỬ PROMPT - BÀI KIỂM TRA AI-ASSISTED SYSTEM DESIGN
+Chủ đề: Hệ thống Quản lý Bệnh viện Đa khoa (Smart Hospital)
+Vai trò: IT Consultant & System Analyst độc lập
+Công cụ AI sử dụng: Claude / ChatGPT
+=========================================================
+
+--- GIAI ĐOẠN 1: THIẾT LẬP VAI TRÒ & BỐI CẢNH (ROLE PRIMING) ---
+
+[PROMPT 01]
+Bạn là một System Analyst kiêm IT Consultant cấp senior với 10 năm kinh nghiệm
+triển khai hệ thống y tế (HIS - Hospital Information System). Tôi cần bạn hỗ trợ
+tôi xây dựng một tài liệu Đặc tả Yêu cầu Phần mềm (SRS) chuẩn IEEE 830 cho một
+"Hệ thống Quản lý Bệnh viện Đa khoa" (Smart Hospital).
+Trước khi viết, hãy chỉ giúp tôi phác thảo bối cảnh nghiệp vụ (business context)
+của một bệnh viện đa khoa quy mô trung bình (200-300 giường): họ đang gặp những
+vấn đề gì khi quản lý thủ công/giấy tờ? Chưa cần viết SRS ngay.
+
+[PROMPT 02]
+Tốt. Bây giờ hãy giúp tôi xác định phạm vi (scope) hệ thống. Yêu cầu ràng buộc:
+hệ thống phải có TỐI THIỂU 3 phân hệ (module) cốt lõi và TỐI THIỂU 3 nhóm người
+dùng (actor). Hãy đề xuất 5-6 module và liệt kê đầy đủ các actor tương ứng, kèm
+mô tả ngắn gọn quyền hạn của từng actor. Trình bày dạng bảng.
+
+
+--- GIAI ĐOẠN 2: XÁC ĐỊNH YÊU CẦU (REQUIREMENTS ELICITATION) ---
+
+[PROMPT 03]
+Dựa trên các module vừa đề xuất, hãy liệt kê các Yêu cầu Chức năng (Functional
+Requirements) cho từng module. Đánh mã FR-<Module>-<Số> (ví dụ FR-APP-01 cho
+module Appointment). Mỗi FR viết dạng: "Hệ thống PHẢI cho phép [actor] [hành động]".
+
+[PROMPT 04]
+Bây giờ bổ sung Yêu cầu Phi chức năng (Non-Functional Requirements) cho hệ thống
+bệnh viện. Chú ý các đặc thù ngành y tế: bảo mật dữ liệu bệnh nhân (tương đương
+HIPAA/Nghị định 13/2023 về bảo vệ dữ liệu cá nhân của VN), tính sẵn sàng cao (uptime),
+hiệu năng khi tra cứu hồ sơ, khả năng audit log. Đánh mã NFR-01, NFR-02...
+
+[PROMPT 05]
+Hãy rà soát lại: trong danh sách FR ở trên, tôi thấy đang THIẾU actor "Dược sĩ"
+(Pharmacist) trong luồng kê đơn - cấp phát thuốc. Hãy bổ sung actor này và các
+FR liên quan đến quản lý kho thuốc và cấp phát thuốc theo đơn.
+(-> Prompt thể hiện việc yêu cầu AI chỉnh sửa/làm sâu nội dung)
+
+
+--- GIAI ĐOẠN 3: THIẾT KẾ SƠ ĐỒ (DIAGRAMMING - MERMAID) ---
+
+[PROMPT 06]
+Hãy vẽ sơ đồ Use Case tổng quát của hệ thống bằng cú pháp Mermaid, thể hiện đầy
+đủ các actor (Bệnh nhân, Lễ tân, Bác sĩ, Dược sĩ, Quản trị viên) và các use case
+chính của từng module. Dùng cú pháp Mermaid hợp lệ để tôi render được.
+
+[PROMPT 07]
+Sơ đồ Use Case đang thiếu Actor "Quản trị viên" (Admin) và các use case quản lý
+người dùng, phân quyền, xem báo cáo. Hãy bổ sung Admin và vẽ lại sơ đồ cho đầy đủ.
+(-> Prompt yêu cầu AI sửa sơ đồ còn thiếu)
+
+[PROMPT 08]
+Vẽ sơ đồ tuần tự (Sequence Diagram) bằng Mermaid cho luồng nghiệp vụ QUAN TRỌNG
+NHẤT: "Bệnh nhân đặt lịch khám -> Lễ tân xác nhận -> Bác sĩ khám -> Kê đơn ->
+Dược sĩ cấp thuốc -> Thanh toán". Thể hiện rõ tương tác giữa các actor và hệ thống.
+
+[PROMPT 09]
+Vẽ sơ đồ thực thể quan hệ (ERD) bằng Mermaid (erDiagram) cho CSDL cốt lõi: các
+bảng Patient, Doctor, Appointment, MedicalRecord, Prescription, Medicine, Invoice,
+User. Thể hiện khóa chính, khóa ngoại và quan hệ (1-n, n-n).
+
+[PROMPT 10]
+Trong bảng Appointment (Lịch hẹn), hãy THÊM trường "status" (trạng thái) với các
+giá trị: PENDING, CONFIRMED, CHECKED_IN, COMPLETED, CANCELLED. Đồng thời vẽ thêm
+sơ đồ trạng thái (stateDiagram) bằng Mermaid mô tả vòng đời của một lịch hẹn.
+(-> Prompt yêu cầu AI thêm trường trạng thái vào bảng - làm sâu thiết kế)
+
+
+--- GIAI ĐOẠN 4: HOÀN THIỆN & ĐÓNG GÓI TÀI LIỆU ---
+
+[PROMPT 11]
+Hãy viết mục "Đặc tả chi tiết Use Case" (Use Case Specification) cho 2 use case
+phức tạp nhất: "Đặt lịch khám" và "Kê đơn thuốc". Theo template: Tên UC, Actor,
+Tiền điều kiện, Luồng chính (Basic Flow), Luồng thay thế (Alternative Flow),
+Hậu điều kiện.
+
+[PROMPT 12]
+Rà soát lại toàn bộ: tính nhất quán giữa FR - Use Case - ERD. Có FR nào chưa được
+phản ánh trong ERD hoặc Use Case không? Hãy liệt kê điểm chưa khớp (nếu có) và đề
+xuất sửa.
+
+[PROMPT 13]
+Cuối cùng, hãy tổng hợp tất cả nội dung thành một tài liệu SRS hoàn chỉnh theo cấu
+trúc IEEE 830: 1. Giới thiệu, 2. Mô tả tổng quan, 3. Yêu cầu chức năng, 4. Yêu cầu
+phi chức năng, 5. Các sơ đồ thiết kế, 6. Đặc tả Use Case, 7. Phụ lục. Xuất ra định
+dạng Markdown để tôi format và chuyển sang PDF.
+
+=========================================================
+GHI CHÚ: Toàn bộ nội dung SRS được sinh ra bởi AI thông qua chuỗi 13 prompt trên
+theo phương pháp Iterative / Step-by-step Prompting (KHÔNG dùng zero-shot).
+=========================================================
